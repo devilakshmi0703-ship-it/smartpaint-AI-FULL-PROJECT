@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_dashboard"
+            android:icon="@android:drawable/ic_menu_today"
+            android:title="Dashboard" />
+        <item
+            android:id="@+id/nav_inventory"
+            android:icon="@android:drawable/ic_menu_agenda"
+            android:title="Inventory" />
+        <item
+            android:id="@+id/nav_billing"
+            android:icon="@android:drawable/ic_menu_save"
+            android:title="Quick Bill" />
+        <item
+            android:id="@+id/nav_customers"
+            android:icon="@android:drawable/ic_menu_myplaces"
+            android:title="Customers" />
+        <item
+            android:id="@+id/nav_analytics"
+            android:icon="@android:drawable/ic_menu_sort_by_size"
+            android:title="Sales Report" />
+        <item
+            android:id="@+id/nav_visualizer"
+            android:icon="@android:drawable/ic_menu_camera"
+            android:title="AI Visualizer" />
+        <item
+            android:id="@+id/nav_color_predict"
+            android:icon="@android:drawable/ic_menu_gallery"
+            android:title="AI Color Predictor" />
+        <item
+            android:id="@+id/nav_predictions"
+            android:icon="@android:drawable/ic_menu_view"
+            android:title="AI Predictions" />
+        <item
+            android:id="@+id/nav_suppliers"
+            android:icon="@android:drawable/ic_menu_share"
+            android:title="Suppliers" />
+        <item
+            android:id="@+id/nav_orders"
+            android:icon="@android:drawable/ic_menu_edit"
+            android:title="Purchase Orders" />
+        <item
+            android:id="@+id/nav_expenses"
+            android:icon="@android:drawable/ic_menu_manage"
+            android:title="Expenses" />
+        <item
+            android:id="@+id/nav_staff"
+            android:icon="@android:drawable/ic_menu_my_calendar"
+            android:title="Staff Management" />
+        <item
+            android:id="@+id/nav_settings"
+            android:icon="@android:drawable/ic_menu_preferences"
+            android:title="Settings" />
+        <item
+            android:id="@+id/nav_help"
+            android:icon="@android:drawable/ic_menu_help"
+            android:title="Help &amp; Support" />
+        <item
+            android:id="@+id/nav_about"
+            android:icon="@android:drawable/ic_menu_info_details"
+            android:title="About Us" />
+        <item
+            android:id="@+id/nav_logout"
+            android:icon="@android:drawable/ic_lock_power_off"
+            android:title="Logout" />
+    </group>
+</menu>

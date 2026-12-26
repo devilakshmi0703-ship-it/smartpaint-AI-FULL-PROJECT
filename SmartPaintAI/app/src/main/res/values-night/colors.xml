@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#8C9EFF</color>
+    <color name="colorPrimaryDark">#121212</color>
+    <color name="colorAccent">#FF80AB</color>
+    <color name="colorBackground">#0F1117</color>
+    <color name="colorSurface">#181B24</color>
+    <color name="colorCardBg">#1E222E</color>
+    <color name="colorStroke">#2D3344</color>
+    <color name="colorTextMain">#E3E8FF</color>
+    <color name="colorTextBody">#F3F4F6</color>
+    <color name="colorTextSecondary">#9CA3AF</color>
+    <color name="colorError">#EF5350</color>
+    <color name="colorWarning">#FFA726</color>
+    <color name="colorSuccess">#66BB6A</color>
+    <color name="colorAlertBg">#3B1C1C</color>
+    <color name="colorTeal">#4DB6AC</color>
+    <color name="colorPurple">#CE93D8</color>
+    <color name="colorIndigoSoft">#262B3D</color>
+</resources>

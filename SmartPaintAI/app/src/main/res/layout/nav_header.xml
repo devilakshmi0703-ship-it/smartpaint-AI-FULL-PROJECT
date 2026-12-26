@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="180dp"
+    android:background="#1A237E"
+    android:gravity="bottom"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:theme="@style/ThemeOverlay.AppCompat.Dark">
+
+    <ImageView
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:src="@android:drawable/ic_menu_edit"
+        android:background="@drawable/qty_badge_bg"
+        android:padding="12dp"
+        android:contentDescription="SmartPaint AI logo"
+        android:layout_marginBottom="10dp" />
+
+    <TextView
+        android:id="@+id/tvNavHeaderName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="SmartPaint AI"
+        android:textColor="#FFFFFF"
+        android:textSize="17sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvNavHeaderEmail"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="admin@smartpaint.com"
+        android:textColor="#D0D5FF"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/tvNavHeaderRole"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Admin"
+        android:textColor="#FFFFFF"
+        android:textSize="11sp"
+        android:layout_marginTop="6dp"
+        android:background="#33FFFFFF"
+        android:paddingHorizontal="10dp"
+        android:paddingVertical="2dp" />
+
+</LinearLayout>
