@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-ssr/
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Gradle & Android local files
+.gradle/
+local.properties
+*.iml
+*.keystore
+*.jks
+
+# Environment & secrets
+.env
+.env.local
+*.local
+
+# TypeScript build info
+*.tsbuildinfo
+
+# IDE & OS
+.idea/caches/
+.idea/libraries/
+.idea/workspace.xml
+.idea/modules.xml
+.idea/navEditor.xml
+.idea/assetWizardSettings.xml
+.idea/deploymentTargetSelector.xml
+.DS_Store
+Thumbs.db
