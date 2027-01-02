@@ -1,0 +1,82 @@
+name: Mobile Application Automated Testing
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_emulator_tests:
+        description: 'Run Appium smoke tests on Android emulator (slower)'
+        type: boolean
+        default: false
+  push:
+    paths:
+      - 'SmartPaintAI/**'
+      - 'testing/mobile/**'
+      - '.github/workflows/mobile-tests.yml'
+  pull_request:
+    paths:
+      - 'SmartPaintAI/**'
+      - 'testing/mobile/**'
+
+jobs:
+  android-unit-and-build-check:
+    name: Android Syntax, Lint & Unit Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: SmartPaintAI
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run Android unit tests
+        run: ./gradlew testDebugUnitTest --no-daemon
+
+      - name: Upload JUnit test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-unit-test-reports
+          path: SmartPaintAI/app/build/test-results/
+          if-no-files-found: ignore
+
+  appium-python-syntax-check:
+    name: Appium Test Suite Syntax Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Validate Appium Python syntax
+        run: |
+          python -m py_compile testing/mobile/config/appium_config.py
+          python -m py_compile testing/mobile/tests/test_smartpaint_smoke.py
+          echo "Appium Python test files compiled cleanly." >> $GITHUB_STEP_SUMMARY
+
+  appium-emulator-smoke:
+    name: Appium Emulator Smoke (Manual)
+    if: github.event_name == 'workflow_dispatch' && inputs.run_emulator_tests == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Workflow requirement notice
+        run: |
+          echo "### Appium Emulator Smoke Tests" >> $GITHUB_STEP_SUMMARY
+          echo "Full UiAutomator2 execution requires a booted Android emulator (API 29+), Appium 2.x, and a compiled debug APK pointing to a reachable staging backend." >> $GITHUB_STEP_SUMMARY
+          echo "See testing/README.md for exact local emulator execution commands." >> $GITHUB_STEP_SUMMARY

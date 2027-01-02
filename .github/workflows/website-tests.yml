@@ -1,0 +1,59 @@
+name: Website Automated Testing
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'web-app/**'
+      - 'testing/website/**'
+      - '.github/workflows/website-tests.yml'
+  pull_request:
+    paths:
+      - 'web-app/**'
+      - 'testing/website/**'
+
+jobs:
+  web-build-and-playwright:
+    name: Web Build & Playwright E2E
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build React/Vite web application
+        working-directory: web-app
+        run: |
+          npm ci
+          npm run build
+
+      - name: Install Playwright test dependencies
+        working-directory: testing
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Start Vite preview server and run Playwright tests
+        working-directory: testing
+        env:
+          WEB_BASE_URL: http://127.0.0.1:4173
+        run: |
+          npx --prefix ../web-app vite preview --host 127.0.0.1 --port 4173 &
+          SERVER_PID=$!
+          sleep 3
+          npx playwright test --config=website/config/playwright.config.ts --project=chromium
+          TEST_EXIT=$?
+          kill $SERVER_PID || true
+          exit $TEST_EXIT
+
+      - name: Upload Playwright HTML, JSON & JUnit reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: website-playwright-reports
+          path: testing/website/reports/
+          if-no-files-found: ignore

@@ -1,0 +1,62 @@
+name: Security and Vulnerability Testing
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Authorized staging URL for optional ZAP baseline passive scan (leave blank to skip)'
+        required: false
+        default: ''
+  push:
+    branches: [ main ]
+    paths:
+      - 'backend/**'
+      - 'web-app/**'
+      - 'SmartPaintAI/**'
+      - 'testing/security/**'
+      - '.github/workflows/security-tests.yml'
+
+jobs:
+  static-security-audit:
+    name: Static Code & Dependency Security Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Run SmartPaint AI static security audit (read-only)
+        run: |
+          node testing/security/scanners/static_security_audit.js
+          cat testing/security/reports/static_security_report.md >> $GITHUB_STEP_SUMMARY
+
+      - name: Run npm audit on web-app (non-blocking report)
+        working-directory: web-app
+        run: npm audit --audit-level=high || true
+
+      - name: Upload static security reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: security-audit-reports
+          path: testing/security/reports/
+          if-no-files-found: ignore
+
+  zap-baseline-scan:
+    name: OWASP ZAP Passive Baseline (Manual)
+    if: github.event_name == 'workflow_dispatch' && inputs.target_url != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run OWASP ZAP Baseline Scan (passive only)
+        uses: zaproxy/action-baseline@v0.12.0
+        with:
+          target: ${{ inputs.target_url }}
+          rules_file_name: 'testing/security/configurations/zap-baseline.conf'
+          fail_action: false

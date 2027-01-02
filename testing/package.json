@@ -1,0 +1,26 @@
+{
+  "name": "smartpaint-ai-testing-framework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Isolated QA automation, security, performance, and Excel test-case management suite for SmartPaint AI",
+  "scripts": {
+    "test:web": "playwright test --config=website/config/playwright.config.ts",
+    "test:web:headed": "playwright test --config=website/config/playwright.config.ts --headed",
+    "test:web:report": "playwright show-report website/reports/html",
+    "test:security:static": "node security/scanners/static_security_audit.js",
+    "test:security:api": "node security/scanners/api_security_checks.js",
+    "test:perf:smoke": "k6 run performance/scripts/api_smoke.js",
+    "test:perf:load": "k6 run performance/scripts/api_load.js",
+    "test:perf:stress": "k6 run performance/scripts/api_stress.js",
+    "test:perf:spike": "k6 run performance/scripts/api_spike.js",
+    "generate:excel": "node test-cases/generate_excel.js",
+    "validate:suite": "node test-cases/validate_suite.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@types/node": "^22.10.2"
+  }
+}

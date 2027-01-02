@@ -1,0 +1,153 @@
+{
+  "generatedAt": "2027-01-02T14:02:00.763Z",
+  "scanner": "SmartPaint AI Static Security Audit (read-only)",
+  "totalFindings": 14,
+  "bySeverity": {
+    "Medium": 6,
+    "Low": 3,
+    "High": 3,
+    "Critical": 2
+  },
+  "findings": [
+    {
+      "id": "SEC-FIND-001",
+      "severity": "Medium",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "file": "backend/functions.php",
+      "line": 6,
+      "title": "Wildcard CORS header allows any origin",
+      "evidence": "header('Access-Control-Allow-Origin: *');",
+      "recommendation": "Restrict Access-Control-Allow-Origin to explicit trusted origins via configuration."
+    },
+    {
+      "id": "SEC-FIND-002",
+      "severity": "Low",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "file": "backend/functions.php",
+      "line": 1,
+      "title": "Missing defensive HTTP security headers",
+      "evidence": "No X-Content-Type-Options, X-Frame-Options, or Strict-Transport-Security headers emitted.",
+      "recommendation": "Add X-Content-Type-Options: nosniff, X-Frame-Options: DENY, and Referrer-Policy headers."
+    },
+    {
+      "id": "SEC-FIND-003",
+      "severity": "High",
+      "owasp": "A07:2021 Identification & Authentication Failures",
+      "file": "backend/config/constants.php",
+      "line": 7,
+      "title": "Hardcoded root database user with empty password",
+      "evidence": "define('DB_USER', 'root'); define('DB_PASS', '');",
+      "recommendation": "Load DB credentials from environment variables and use a dedicated least-privilege MySQL user."
+    },
+    {
+      "id": "SEC-FIND-004",
+      "severity": "Medium",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "file": "backend/db_connect.php",
+      "line": 8,
+      "title": "Database connection error message leaked in API response",
+      "evidence": "\"message\" => \"Connection failed: \" . $conn->connect_error",
+      "recommendation": "Log detailed DB errors server-side and return a generic error message to clients."
+    },
+    {
+      "id": "SEC-FIND-005",
+      "severity": "Critical",
+      "owasp": "A01:2021 Broken Access Control (IDOR)",
+      "file": "backend/auth/get_profile.php",
+      "line": 6,
+      "title": "Unauthenticated profile lookup allows IDOR enumeration of user data",
+      "evidence": "Accepts $_GET['user_id'] directly without verifying an authenticated session or ownership.",
+      "recommendation": "Require server-verified session/JWT and restrict profile access to the authenticated user_id."
+    },
+    {
+      "id": "SEC-FIND-006",
+      "severity": "High",
+      "owasp": "A04:2021 Insecure Design (Business Logic / Price Tampering)",
+      "file": "backend/billing/create_bill.php",
+      "line": 9,
+      "title": "Billing endpoint trusts client-supplied total_price instead of server calculation",
+      "evidence": "$total_price = (float)$_POST['total_price'] is inserted into sales without checking inventory.price.",
+      "recommendation": "Query authoritative unit price from inventory and compute total_price = price * quantity server-side."
+    },
+    {
+      "id": "SEC-FIND-007",
+      "severity": "Medium",
+      "owasp": "A07:2021 Identification & Authentication Failures",
+      "file": "backend/auth/login.php",
+      "line": 26,
+      "title": "Account enumeration via distinct login error messages",
+      "evidence": "Returns \"User not found\" vs \"Invalid password\" depending on email existence.",
+      "recommendation": "Return a generic \"Invalid email or password\" message and apply rate limiting."
+    },
+    {
+      "id": "SEC-FIND-008",
+      "severity": "Medium",
+      "owasp": "A07:2021 Identification & Authentication Failures",
+      "file": "backend/auth/forgot_password.php",
+      "line": 22,
+      "title": "Account enumeration & demo-only reset flow in forgot_password.php",
+      "evidence": "Reveals whether an email exists and returns success without issuing a signed reset token.",
+      "recommendation": "Return a generic response and implement expiring, single-use hashed reset tokens."
+    },
+    {
+      "id": "SEC-FIND-009",
+      "severity": "High",
+      "owasp": "M5:2024 Insecure Communication",
+      "file": "SmartPaintAI/app/src/main/AndroidManifest.xml",
+      "line": 16,
+      "title": "Android app permits unencrypted HTTP cleartext traffic",
+      "evidence": "android:usesCleartextTraffic=\"true\"",
+      "recommendation": "Enforce HTTPS in production and restrict cleartext traffic to debug network_security_config."
+    },
+    {
+      "id": "SEC-FIND-010",
+      "severity": "Medium",
+      "owasp": "M9:2024 Insecure Data Storage",
+      "file": "SmartPaintAI/app/src/main/AndroidManifest.xml",
+      "line": 10,
+      "title": "Android application backup is enabled (allowBackup=\"true\")",
+      "evidence": "android:allowBackup=\"true\"",
+      "recommendation": "Set android:allowBackup=\"false\" or exclude sensitive SharedPreferences/DB files in backup_rules.xml."
+    },
+    {
+      "id": "SEC-FIND-011",
+      "severity": "Medium",
+      "owasp": "M5:2024 Insecure Communication",
+      "file": "SmartPaintAI/app/src/main/java/com/colourtrade/smartpaintai/network/RetrofitClient.java",
+      "line": 13,
+      "title": "Hardcoded private HTTP IP address in Android RetrofitClient",
+      "evidence": "DEFAULT_BASE_URL = \"http://10.249.137.89/SmartPaintAI/backend/\"",
+      "recommendation": "Use BuildConfig fields per build flavor (staging/production) with HTTPS URLs."
+    },
+    {
+      "id": "SEC-FIND-012",
+      "severity": "Low",
+      "owasp": "A05:2021 Security Misconfiguration",
+      "file": "backend/employees/debug_db.php",
+      "line": 1,
+      "title": "Stray debug PHP file present in backend/employees/",
+      "evidence": "Empty file backend/employees/debug_db.php exists in repository.",
+      "recommendation": "Remove unused debug scripts from production deployment trees."
+    },
+    {
+      "id": "SEC-FIND-013",
+      "severity": "Low",
+      "owasp": "M7:2024 Insufficient Binary Protections",
+      "file": "SmartPaintAI/app/build.gradle.kts",
+      "line": 23,
+      "title": "Android release build has R8/ProGuard minification disabled",
+      "evidence": "isMinifyEnabled = false",
+      "recommendation": "Enable isMinifyEnabled = true with appropriate ProGuard rules for release builds."
+    },
+    {
+      "id": "SEC-FIND-014",
+      "severity": "Critical",
+      "owasp": "A01:2021 Broken Access Control",
+      "file": "backend/*/*.php",
+      "line": 1,
+      "title": "32 backend API endpoints lack server-side authentication checks",
+      "evidence": "Scanned products, customers, employees, suppliers, expenses, purchase_orders, billing, dashboard, search, feedback: 32 PHP endpoints perform no session/JWT/token verification.",
+      "recommendation": "Add a shared authentication middleware (e.g., requireAuth()) to all non-public PHP endpoints."
+    }
+  ]
+}
